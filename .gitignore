@@ -1,0 +1,21 @@
+# Secrets
+.env
+*.pem
+
+# Data (never in Git)
+data/raw/
+data/curated/
+*.jsonl.gz
+*.parquet
+*.duckdb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
