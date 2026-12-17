@@ -2,6 +2,9 @@ services:
   api:
     build: ./services/api
     env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
     ports:
       - "127.0.0.1:8000:8000"   # reachable only from the server itself (use an SSH tunnel)
     depends_on:
