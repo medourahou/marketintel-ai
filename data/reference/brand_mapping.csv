@@ -1,0 +1,42 @@
+brand_key,brand_family,brand_type,notes
+whirlpool,Whirlpool,oem,
+whirlpoolcorporation,Whirlpool,oem,
+everydropbywhirlpool,Whirlpool,oem,Whirlpool's own filter brand
+everydrop,Whirlpool,oem,Whirlpool's own filter brand
+ge,GE,oem,
+geappliances,GE,oem,
+generalelectric,GE,oem,
+frigidaire,Frigidaire,oem,
+samsung,Samsung,oem,
+lg,LG,oem,
+waterdrop,Waterdrop,aftermarket,
+icepure,ICEPURE,aftermarket,
+pureline,PureLine,aftermarket,
+bluestars,BlueStars,aftermarket,
+kj,K&J,aftermarket,
+amiparts,AMI Parts,aftermarket,
+supco,Supco,aftermarket,
+erp,ERP,aftermarket,Exact Replacement Parts
+lifetimeapplianceparts,Lifetime Appliance Parts,aftermarket,
+aquacrest,AQUA CREST,aftermarket,water filters
+waterspecialist,Waterspecialist,aftermarket,water filters
+filterlogic,FilterLogic,aftermarket,water filters
+glacierfresh,GLACIER FRESH,aftermarket,water filters
+pureplus,PUREPLUS,aftermarket,water filters
+refresh,Refresh,aftermarket,water filters
+mist,Mist,aftermarket,water filters - check
+ecoaqua,EcoAqua,aftermarket,water filters
+tier1,Tier1,aftermarket,water filters
+kenmore,Kenmore,oem,Sears appliance brand
+ipartsplusmore,IPartsPlusMore,aftermarket,replacement parts
+supplyingdemand,Supplying Demand,aftermarket,replacement parts
+partsbroz,PartsBroz,aftermarket,replacement parts
+kitchenbasics101,KITCHEN BASICS 101,aftermarket,replacement parts - check
+perfectpod,PERFECT POD,aftermarket,reusable coffee pods
+goodcups,GoodCups,aftermarket,reusable coffee pods
+delibru,Delibru,aftermarket,reusable coffee filters
+goldtone,GoldTone,aftermarket,reusable coffee filters
+keurig,Keurig,oem,coffee machines
+cuisinart,Cuisinart,oem,
+melitta,Melitta,oem,coffee filters
+broannutone,Broan-NuTone,oem,range hoods

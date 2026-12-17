@@ -1,10 +1,13 @@
 # Secrets
 .env
+.venv-data/
 *.pem
 
 # Data (never in Git)
 data/raw/
 data/curated/
+data/quarantine/
+data/warehouse/
 *.jsonl.gz
 *.parquet
 *.duckdb
