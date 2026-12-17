@@ -1,0 +1,193 @@
+{
+  "golden_version": 1,
+  "dataset_info": {
+    "dataset": "amazon_reviews_2023",
+    "category": "Appliances",
+    "data_version": "v1",
+    "built_at_utc": "2026-12-17T17:06:53",
+    "first_review_date": "2000-10-23",
+    "last_review_date": "2023-09-12",
+    "n_reviews": 2105948,
+    "n_products": 94327
+  },
+  "answers": {
+    "Q01": {
+      "question": "How many water-filter reviews were written in 2021?",
+      "rows": [
+        {
+          "n_reviews": 45593
+        }
+      ]
+    },
+    "Q02": {
+      "question": "What is the average rating of Waterdrop water filters from 2019 to 2022?",
+      "rows": [
+        {
+          "avg_rating": 4.55,
+          "n_reviews": 26060
+        }
+      ]
+    },
+    "Q03": {
+      "question": "Which 5 water-filter brands have the most reviews from 2019 to 2022?",
+      "rows": [
+        {
+          "brand_family": "Waterdrop",
+          "n_reviews": 26060
+        },
+        {
+          "brand_family": "ICEPURE",
+          "n_reviews": 12905
+        },
+        {
+          "brand_family": "PureLine",
+          "n_reviews": 11409
+        },
+        {
+          "brand_family": "Whirlpool",
+          "n_reviews": 10704
+        },
+        {
+          "brand_family": "AQUA CREST",
+          "n_reviews": 10261
+        }
+      ]
+    },
+    "Q04": {
+      "question": "What share of GE water-filter reviews are 1 or 2 stars (2019-2022)?",
+      "rows": [
+        {
+          "n_1_2_star": 1474,
+          "n_reviews": 5683,
+          "pct_1_2_star": 25.9
+        }
+      ]
+    },
+    "Q05": {
+      "question": "How did the average rating of Whirlpool water filters change by quarter in 2022?",
+      "rows": [
+        {
+          "quarter": 1,
+          "avg_rating": 3.93,
+          "n_reviews": 538
+        },
+        {
+          "quarter": 2,
+          "avg_rating": 3.83,
+          "n_reviews": 574
+        },
+        {
+          "quarter": 3,
+          "avg_rating": 3.87,
+          "n_reviews": 628
+        },
+        {
+          "quarter": 4,
+          "avg_rating": 4.04,
+          "n_reviews": 547
+        }
+      ]
+    },
+    "Q06": {
+      "question": "Compare Waterdrop and Whirlpool water filters in 2022 on reviews, average rating and 1-2 star share.",
+      "rows": [
+        {
+          "brand_family": "Waterdrop",
+          "n_reviews": 4597,
+          "avg_rating": 4.42,
+          "pct_1_2_star": 12.1
+        },
+        {
+          "brand_family": "Whirlpool",
+          "n_reviews": 2287,
+          "avg_rating": 3.91,
+          "pct_1_2_star": 24.0
+        }
+      ]
+    },
+    "Q11": {
+      "question": "What are the top complaints about Samsung water filters, and how common is each?",
+      "rows": [
+        {
+          "n_bad_reviews": 916,
+          "pct_leak": 8.1,
+          "pct_taste_smell": 9.1,
+          "pct_fit_install": 48.9,
+          "pct_fake": 14.1,
+          "pct_flow": 5.3
+        }
+      ]
+    },
+    "Q12": {
+      "question": "Did GE water filters get better or worse between 2019 and 2022, and why?",
+      "rows": [
+        {
+          "year": 2019,
+          "n_reviews": 1341,
+          "avg_rating": 4.14,
+          "pct_1_2_star": 17.2
+        },
+        {
+          "year": 2020,
+          "n_reviews": 1255,
+          "avg_rating": 3.98,
+          "pct_1_2_star": 22.2
+        },
+        {
+          "year": 2021,
+          "n_reviews": 1317,
+          "avg_rating": 3.78,
+          "pct_1_2_star": 27.0
+        },
+        {
+          "year": 2022,
+          "n_reviews": 1770,
+          "avg_rating": 3.5,
+          "pct_1_2_star": 34.5
+        }
+      ]
+    },
+    "Q13": {
+      "question": "Do original (OEM) water filters get more bad reviews than compatible ones?",
+      "rows": [
+        {
+          "brand_type": "aftermarket",
+          "n_reviews": 108890,
+          "avg_rating": 4.51,
+          "pct_1_2_star": 9.9
+        },
+        {
+          "brand_type": "oem",
+          "n_reviews": 32488,
+          "avg_rating": 4.04,
+          "pct_1_2_star": 21.0
+        }
+      ]
+    },
+    "Q14": {
+      "question": "Are leaks mentioned more often for Waterdrop or Whirlpool water filters?",
+      "rows": [
+        {
+          "brand_family": "Waterdrop",
+          "n_reviews": 26053,
+          "n_leak": 1056,
+          "pct_leak": 4.05
+        },
+        {
+          "brand_family": "Whirlpool",
+          "n_reviews": 10702,
+          "n_leak": 220,
+          "pct_leak": 2.06
+        }
+      ]
+    },
+    "Q17": {
+      "question": "What are this week's newest reviews of Samsung filters?",
+      "rows": [
+        {
+          "last_review_date": "2023-09-12"
+        }
+      ]
+    }
+  }
+}
