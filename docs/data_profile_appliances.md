@@ -145,3 +145,17 @@ Outputs: curated Parquet in `data/curated/amazon_reviews_2023/v1/Appliances/` (r
 - Review volume ≠ sales or market share.
 - Brand mapping is manual and covers the main brands only; unmapped brands are `unclassified`.
 - Dataset licence/terms to be confirmed before public redistribution; raw data is never committed to Git.
+- Known limitation: some sellers put an OEM name in the brand field while the title
+  says "aftermarket", "fits" or "made for". Brand type is therefore approximate;
+  a later step could flag such titles.
+
+## Brand misspellings (found by search tests)
+
+- The unknown-brand suggestions in `test_search.py` revealed misspelled OEM brands
+  in the product data (e.g. Whirloool, Whrilpool, Frigidare, Elcectrolux).
+  They are now mapped in `data/reference/brand_mapping.csv`.
+- **Not mapped on purpose:** "Fits Frigidaire" describes a *compatible* part made by
+  another company. Mapping it to Frigidaire would put aftermarket reviews into OEM numbers.
+- Not mapped because unclear: "Kenmore GE", "Ken-or". "Maya" is not Maytag.
+- Rule: map a name only when it is clearly the same company. A missing mapping loses
+  a few reviews; a wrong one corrupts the comparison.
