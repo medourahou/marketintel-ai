@@ -28,7 +28,7 @@ from typing import Any, Literal
 from app.tools.brands import resolve_brands
 import duckdb
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
-
+from app.tools.common import DatasetInfo
 from app.tools.db import fetch_all, get_connection, get_dataset_info
 from app.tools.errors import InvalidParameterError, NoDataError
 
@@ -65,17 +65,6 @@ _GROUP_SQL: dict[str, str] = {
 _TIME_GROUPS = ("year", "quarter")
 
 
-# ---------------------------------------------------------------------------
-# Input and output models
-# ---------------------------------------------------------------------------
-class DatasetInfo(BaseModel):
-    """Which data produced the numbers."""
-
-    dataset: str
-    category: str
-    data_version: str
-    first_review_date: date
-    last_review_date: date
 
 class MetricsRequest(BaseModel):
     """Inputs of ``get_review_metrics``. Its JSON schema is what the model sees."""

@@ -42,7 +42,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-
+from app.tools.common import DatasetInfo
 from app.tools.brands import resolve_brands
 from app.tools.db import fetch_all, get_connection, get_dataset_info
 from app.tools.errors import InvalidParameterError
@@ -79,14 +79,6 @@ DEFAULT_PRODUCT_SCOPE: ProductScope = "water_filters"  # D2: the customer's mark
 Rating = Annotated[int, Field(ge=MIN_RATING, le=MAX_RATING)]
 BrandName = Annotated[str, Field(max_length=MAX_BRAND_NAME_LENGTH)]
 
-class DatasetInfo(BaseModel):
-    """Which data produced the numbers."""
-
-    dataset: str
-    category: str
-    data_version: str
-    first_review_date: date
-    last_review_date: date
 
 class SearchRequest(BaseModel):
     """Inputs of ``search_reviews``, filled in by the agent. Its JSON schema is what the model sees."""
