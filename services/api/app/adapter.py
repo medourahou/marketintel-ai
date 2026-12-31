@@ -250,3 +250,25 @@ class OllamaClient(LLMClient):
         latency_ms = (time.perf_counter() - start) * 1000
 
         return self._parse_response(data, latency_ms)
+  
+class FakeClient(LLMClient):
+    """Returns replies prepared in advance, one per call. For tests: no model, no GPU."""
+
+    def __init__(self, replies: list[LLMReply], model: str = "fake") -> None:
+        """Store the prepared replies.
+
+        Args:
+            replies: the replies to return, in order (1st call → 1st reply, ...).
+            model: name shown in the replies.
+        """
+        super().__init__(model)
+        self.replies = list(replies)   # a copy, so the caller's list is not changed
+        self.calls: list[dict] = []    # what was sent to chat(), so tests can check it
+
+    def chat(self, messages: list[dict], tools: list[dict] | None = None) -> LLMReply:
+        """Record what was sent, then return the next prepared reply."""
+        self.calls.append({"messages": list(messages), "tools": tools})
+
+        if not self.replies:
+            raise LLMResponseError("FakeClient: no prepared replies left")
+        return self.replies.pop(0)
