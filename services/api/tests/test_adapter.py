@@ -56,6 +56,7 @@ def test_parse_tool_call_fixture() -> None:
 
     assert reply.stop_reason == "tool_call"
     assert reply.text is None
+    assert reply.thinking  # the fixture contains the model's reasoning
     assert len(reply.tool_calls) == 1
     assert reply.tool_calls[0].name == "search_reviews"
     assert reply.tool_calls[0].arguments["query"] == "leak"

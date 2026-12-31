@@ -126,6 +126,9 @@ class LLMReply(BaseModel):
     output_tokens: int = 0
     latency_ms: float = 0.0
     model: str
+    thinking : str | None = None
+    
+
 
 class OllamaClient(LLMClient):
     """Talks to a model running in Ollama, through its HTTP API (/api/chat)."""
@@ -202,12 +205,14 @@ class OllamaClient(LLMClient):
 
         return LLMReply(
             text=message.get("content") or None,
+            thinking=message.get("thinking") or None,
             tool_calls=tool_calls,
             stop_reason=stop_reason,
             input_tokens=data.get("prompt_eval_count", 0),
             output_tokens=data.get("eval_count", 0),
             latency_ms=latency_ms,
             model=data.get("model", self.model),
+            
         )
         
     def _post_once(self, request: dict) -> dict:
