@@ -1,9 +1,9 @@
 """Try OllamaClient with the real model: a plain question, then the real search tool."""
 
-from app.adapter import OllamaClient
+from app.adapter import create_client
 from app.tools.search import TOOL_DESCRIPTION, TOOL_NAME, SearchRequest
 
-client = OllamaClient(model="qwen3:30b-a3b", timeout_seconds=120)
+client = create_client()
 
 # Test 1: a plain question, no tools
 reply = client.chat([{"role": "user", "content": "Say hello in one short sentence."}])

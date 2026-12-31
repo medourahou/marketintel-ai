@@ -25,6 +25,7 @@ from typing import Any
 
 import httpx
 from pydantic import BaseModel, Field
+from app import llm_config
 
 
 
@@ -277,3 +278,27 @@ class FakeClient(LLMClient):
         if not self.replies:
             raise LLMResponseError("FakeClient: no prepared replies left")
         return self.replies.pop(0)
+    
+    
+def create_client(provider: str | None = None) -> LLMClient:
+    """Build the LLM client chosen in the settings (.env).
+
+    Args:
+        provider: "ollama" or "fake". None = use LLM_PROVIDER from the settings.
+            Passing it directly is useful in tests.
+
+    Raises:
+        ValueError: if the provider name is unknown.
+    """
+    provider = (provider or llm_config.LLM_PROVIDER).lower()
+
+    if provider == "ollama":
+        return OllamaClient(
+            model=llm_config.LLM_MODEL,
+            url=llm_config.OLLAMA_URL,
+            timeout_seconds=llm_config.LLM_TIMEOUT_SECONDS,
+        )
+    if provider == "fake":
+        return FakeClient(replies=[])
+
+    raise ValueError(f"Unknown LLM_PROVIDER: {provider!r}. Use 'ollama' or 'fake'.")

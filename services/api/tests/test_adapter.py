@@ -13,8 +13,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from app.adapter import FakeClient, LLMReply, LLMResponseError, LLMUnavailableError, OllamaClient
+from app.adapter import FakeClient, LLMReply, LLMResponseError, LLMUnavailableError, OllamaClient, create_client
 from app.tools.search import TOOL_DESCRIPTION, TOOL_NAME, SearchRequest
+from app import llm_config
 
 OLLAMA_URL = "http://localhost:11434"
 MODEL = "qwen3:30b-a3b"
@@ -136,3 +137,25 @@ def test_real_ollama_asks_for_search_tool() -> None:
     call = reply.tool_calls[0]
     assert call.name == "search_reviews"
     assert "leak" in str(call.arguments.get("query", "")).lower()
+    
+def test_create_client_fake() -> None:
+    assert isinstance(create_client("fake"), FakeClient)
+
+
+def test_create_client_ollama_uses_settings() -> None:
+    client = create_client("ollama")
+
+    assert isinstance(client, OllamaClient)
+    assert client.model == llm_config.LLM_MODEL
+    assert client.url == llm_config.OLLAMA_URL
+
+
+def test_create_client_reads_provider_from_settings(monkeypatch) -> None:
+    monkeypatch.setattr(llm_config, "LLM_PROVIDER", "fake")
+
+    assert isinstance(create_client(), FakeClient)
+
+
+def test_create_client_unknown_provider() -> None:
+    with pytest.raises(ValueError):
+        create_client("xyz")
